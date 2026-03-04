@@ -1,0 +1,84 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 搜索头部区域 -->
+  <view class="search-header">
+    <view class="search-box">
+      <image class="search-icon" src="/images/search.png" mode="aspectFit"></image>
+      <input 
+        class="search-input" 
+        placeholder="搜索互联网..." 
+        placeholder-class="search-placeholder"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+        value="{{keyword}}"
+      />
+      <view class="clear-btn" bindtap="onClear" wx:if="{{keyword}}">
+        <text>×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索按钮 -->
+  <view class="search-btn" bindtap="onSearch" wx:if="{{keyword}}">
+    <text>开始搜索</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">搜索中...</text>
+  </view>
+
+  <!-- 搜索结果区域 -->
+  <scroll-view 
+    class="results-container" 
+    scroll-y 
+    wx:if="{{results.length > 0}}"
+  >
+    <view class="results-list">
+      <block wx:for="{{results}}" wx:key="id">
+        <view class="result-item" bindtap="openResult" data-url="{{item.url}}">
+          <view class="result-header">
+            <text class="result-title">{{item.title}}</text>
+          </view>
+          <text class="result-url">{{item.domain}}</text>
+          <text class="result-snippet">{{item.snippet}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 / 初始状态 -->
+  <view class="empty-state" wx:if="{{!loading && results.length === 0 && hasSearched}}">
+    <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">未找到相关结果</text>
+    <text class="empty-hint">试试其他关键词</text>
+  </view>
+
+  <!-- 欢迎页 -->
+  <view class="welcome" wx:if="{{!hasSearched && !loading}}">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="welcome-title">AI 搜索</text>
+    <text class="welcome-subtitle">基于 DuckDuckGo 的智能搜索引擎</text>
+    <view class="features">
+      <view class="feature-item">
+        <text class="feature-icon">🔒</text>
+        <text class="feature-text">隐私保护</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">⚡</text>
+        <text class="feature-text">快速响应</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🌐</text>
+        <text class="feature-text">全球资讯</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer" wx:if="{{hasSearched}}">
+    <text class="footer-text">由 DuckDuckGo 驱动</text>
+  </view>
+</view>
